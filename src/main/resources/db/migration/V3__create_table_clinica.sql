@@ -1,0 +1,12 @@
+CREATE TABLE clinica (
+     id UUID PRIMARY KEY,
+     nome VARCHAR(150) NOT NULL,
+     cnpj VARCHAR(14) NOT NULL,
+     telefone VARCHAR(20),
+     ativo BOOLEAN NOT NULL DEFAULT TRUE,
+     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+     CONSTRAINT uk_clinica_cnpj
+         UNIQUE (cnpj)
+);

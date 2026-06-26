@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: vetpulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vetpulse
+      POSTGRES_USER: vetpulse
+      POSTGRES_PASSWORD: vetpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - vetpulse_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  vetpulse_postgres_data:
