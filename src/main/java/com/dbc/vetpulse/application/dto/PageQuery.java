@@ -1,8 +1,8 @@
 package com.dbc.vetpulse.application.dto;
 
 public record PageQuery(
-        int page,
-        int size,
+        int pagina,
+        int tamanho,
         String sortBy,
         String direction
 ) {
