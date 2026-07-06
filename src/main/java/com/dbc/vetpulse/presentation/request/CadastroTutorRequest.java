@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record CadastroTutorRequest(
         @NotBlank(message = "O nome é obrigatório")
+        @Size(min = 3, max = 200)
         String nome,
 
         @NotBlank(message = "O e-mail é obrigatório")

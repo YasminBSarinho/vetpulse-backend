@@ -31,7 +31,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/v1/tutores").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/tutores/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/tutores", "/api/v1/tutores/{id}").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                 .requestMatchers(
+                        "/",
                         "/actuator/health",
                         "/swagger-ui.html",
                         "/swagger-ui/**",

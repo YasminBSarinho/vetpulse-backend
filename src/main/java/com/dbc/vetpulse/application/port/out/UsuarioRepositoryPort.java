@@ -4,6 +4,7 @@ import com.dbc.vetpulse.domain.model.Usuario;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface UsuarioRepositoryPort {
@@ -15,4 +16,6 @@ public interface UsuarioRepositoryPort {
     List<Usuario> buscarPorIds(Collection<UUID> ids);
 
     Usuario buscarPorId(UUID id);
+
+    Optional<Usuario> buscarPorEmail(String email);
 }

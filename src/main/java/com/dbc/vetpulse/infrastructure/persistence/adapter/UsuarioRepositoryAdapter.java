@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -55,5 +56,10 @@ public class UsuarioRepositoryAdapter implements UsuarioRepositoryPort {
     public Usuario buscarPorId(UUID id) {
         UsuarioEntity usuarioEntity = usuarioRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Usuario não encontrado"));
         return UsuarioMapper.paraDominio(usuarioEntity);
+    }
+
+    @Override
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return usuarioRepository.findByEmailIgnoreCase(email).map(UsuarioMapper::paraDominio);
     }
 }
